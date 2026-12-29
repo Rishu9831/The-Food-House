@@ -1,0 +1,174 @@
+
+.track-container {
+    width: 90%;
+    max-width: 750px;
+    margin: 60px auto;
+}
+
+.track-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.track-icon {
+    font-size: 45px;
+    margin-bottom: 15px;
+}
+
+.track-heading h1 {
+    font-size: 34px;
+    margin: 12px 0;
+    color: #183b2b;
+}
+
+.track-heading p {
+    color: #777;
+    line-height: 1.6;
+}
+
+.track-search-card {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.07);
+}
+
+.track-search-card label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.track-search-card input {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 15px;
+    box-sizing: border-box;
+    outline: none;
+}
+
+.track-search-card input:focus {
+    border-color: #1c5438;
+}
+
+.track-search-card button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 18px;
+    border: none;
+    border-radius: 8px;
+    background: #1c5438;
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.track-search-card button:hover {
+    background: #143d29;
+}
+
+.error-message {
+    color: #d62828;
+    font-size: 14px;
+    margin-bottom: 0;
+}
+
+.orders-section {
+    margin-top: 35px;
+}
+
+.orders-section h2 {
+    color: #183b2b;
+}
+
+#resultMessage {
+    color: #777;
+    font-size: 14px;
+}
+
+.order-result-card {
+    background: white;
+    padding: 22px;
+    margin-top: 18px;
+    border-radius: 12px;
+    border: 1px solid #eee;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.04);
+}
+
+.order-result-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.order-result-top h3 {
+    margin: 0;
+    color: #183b2b;
+}
+
+.order-result-card p {
+    color: #666;
+    font-size: 14px;
+    margin: 12px 0;
+}
+
+.order-result-card .order-total {
+    color: #183b2b;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.order-result-card a {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 10px 18px;
+    border-radius: 7px;
+    background: #1c5438;
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.order-result-card a:hover {
+    background: #143d29;
+}
+
+.order-status {
+    padding: 6px 11px;
+    border-radius: 20px;
+    background: #fff2d8;
+    color: #9a6500;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.back-menu {
+    color: #1c5438;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+@media (max-width: 600px) {
+
+    .track-container {
+        margin: 35px auto;
+    }
+
+    .track-search-card {
+        padding: 22px;
+    }
+
+    .track-heading h1 {
+        font-size: 27px;
+    }
+
+    .order-result-top {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+}

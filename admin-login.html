@@ -1,0 +1,295 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Login | The Food House</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #f7f5f0;
+            padding: 20px;
+        }
+
+        .login-container {
+            width: 100%;
+            max-width: 420px;
+            background: white;
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+        }
+
+        .logo {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .logo-icon {
+            width: 55px;
+            height: 55px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0 auto 12px;
+            background: #e85d2a;
+            color: white;
+            border-radius: 12px;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .logo h1 {
+            font-size: 24px;
+            color: #222;
+        }
+
+        .logo p {
+            margin-top: 6px;
+            color: #888;
+            font-size: 12px;
+            letter-spacing: 1.5px;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 8px;
+            color: #222;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #888;
+            font-size: 14px;
+            margin-bottom: 28px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 15px;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #e85d2a;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            background: #e85d2a;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #cf4e20;
+        }
+
+        button:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+
+        #errorMessage {
+            color: #d93025;
+            font-size: 13px;
+            text-align: center;
+            margin-top: 15px;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 25px;
+            font-size: 12px;
+            color: #999;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="login-container">
+
+        <div class="logo">
+            <div class="logo-icon">T</div>
+            <h1>The Food House</h1>
+            <p>ADMINISTRATION PANEL</p>
+        </div>
+
+        <h2>Welcome Back!</h2>
+
+        <p class="subtitle">
+            Login to access your admin dashboard.
+        </p>
+
+        <form id="loginForm">
+
+            <div class="form-group">
+
+                <label for="username">Username</label>
+
+                <input
+                    type="text"
+                    id="username"
+                    placeholder="Enter admin username"
+                    autocomplete="username"
+                    required
+                >
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="password">Password</label>
+
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="Enter your password"
+                    autocomplete="current-password"
+                    required
+                >
+
+            </div>
+
+            <button type="submit" id="loginBtn">
+                Login to Dashboard
+            </button>
+
+            <p id="errorMessage" role="alert"></p>
+
+        </form>
+
+        <div class="footer">
+            © The Food House. Admin Access Only.
+        </div>
+
+    </div>
+
+    <script>
+
+        // Check whether admin is already logged in
+
+        async function checkExistingSession() {
+
+            try {
+
+                const response = await fetch("/api/admin/me");
+
+                if (response.ok) {
+                    window.location.replace("admin.html");
+                }
+
+            } catch (error) {
+
+                console.error("Session check failed:", error);
+
+            }
+
+        }
+
+        checkExistingSession();
+
+
+        // Handle admin login
+
+        document.getElementById("loginForm").addEventListener(
+            "submit",
+            async function (event) {
+
+                event.preventDefault();
+
+                const username =
+                    document.getElementById("username").value.trim();
+
+                const password =
+                    document.getElementById("password").value;
+
+                const loginBtn =
+                    document.getElementById("loginBtn");
+
+                const errorMessage =
+                    document.getElementById("errorMessage");
+
+                loginBtn.disabled = true;
+                loginBtn.textContent = "Logging in...";
+
+                errorMessage.textContent = "";
+
+                try {
+
+                    const response = await fetch("/api/admin/login", {
+
+                        method: "POST",
+
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+
+                        body: JSON.stringify({
+                            username,
+                            password
+                        })
+
+                    });
+
+                    const result = await response.json();
+
+                    if (!response.ok) {
+                        throw new Error(
+                            result.message || "Login failed."
+                        );
+                    }
+
+                    window.location.replace("admin.html");
+
+                } catch (error) {
+
+                    errorMessage.textContent = error.message;
+
+                    loginBtn.disabled = false;
+                    loginBtn.textContent = "Login to Dashboard";
+
+                }
+
+            }
+        );
+
+    </script>
+
+</body>
+</html>

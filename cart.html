@@ -1,0 +1,138 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Your Cart | The Food House</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="cart.css">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="header">
+
+        <div class="logo">
+            <span class="logo-icon">T</span>
+
+            <div>
+                <h2>The Food House</h2>
+                <p>GOOD FOOD. GOOD MOOD.</p>
+            </div>
+        </div>
+
+        <div class="table-info">
+            <span class="table-icon">▦</span>
+
+            <div>
+                <small>YOUR TABLE</small>
+                <h3 id="tableNumber">Table 05</h3>
+            </div>
+        </div>
+
+    </header>
+
+    <main class="cart-container">
+
+        <!-- Page Heading -->
+        <div class="cart-heading">
+
+            <div>
+                <span class="sub-heading">YOUR SELECTION</span>
+                <h1>Your Cart</h1>
+                <p>Review your delicious choices before ordering.</p>
+            </div>
+
+            <a href="index.html" id="exploreMenu" class="shop-btn">
+                Explore Menu
+            </a>
+
+        </div>
+
+        <div class="cart-layout">
+
+            <!-- Cart Items -->
+            <section class="cart-items-section">
+
+                <div class="cart-section-heading">
+                    <h2>Order Items</h2>
+                    <span id="totalItems">0 items</span>
+                </div>
+
+                <div id="cartItems">
+                    <!-- Items generated through JavaScript -->
+                </div>
+
+                <div id="emptyCart" class="empty-cart" hidden>
+
+                    <div class="empty-icon">🛒</div>
+
+                    <h2>Your cart is empty</h2>
+
+                    <p>
+                        Looks like you haven't added anything yet.
+                    </p>
+
+                    <a href="index.html"
+                       id="exploreMenuEmpty"
+                       class="shop-btn">
+                        Explore Menu
+                    </a>
+
+                </div>
+
+                <!-- Continue Shopping -->
+                <a href="index.html"
+                   id="continueShopping"
+                   class="continue-shopping">
+                    ← Continue Shopping
+                </a>
+
+            </section>
+
+            <!-- Bill Summary -->
+            <aside class="bill-section">
+
+                <h2>Bill Summary</h2>
+
+                <div class="bill-row">
+                    <span>Subtotal</span>
+                    <strong id="subtotal">₹0</strong>
+                </div>
+
+                <div class="bill-row">
+                    <span>Taxes (5%)</span>
+                    <strong id="tax">₹0</strong>
+                </div>
+
+                <div class="bill-divider"></div>
+
+                <div class="bill-row total-row">
+                    <span>Total Amount</span>
+                    <strong id="grandTotal">₹0</strong>
+                </div>
+
+                <button id="checkoutBtn" class="checkout-btn">
+                    Proceed to Checkout →
+                </button>
+
+                <p class="secure-note">
+                    Your order will be placed directly with our kitchen.
+                </p>
+
+            </aside>
+
+        </div>
+
+    </main>
+
+    <script src="menu-data.js"></script>
+    <script src="cart.js"></script>
+
+</body>
+</html>

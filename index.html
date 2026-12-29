@@ -1,0 +1,159 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Food House | Order Food</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="header">
+
+        <div class="logo">
+            <span class="logo-icon">T</span>
+
+            <div>
+                <h2>The Food House</h2>
+                <p>GOOD FOOD. GOOD MOOD.</p>
+            </div>
+        </div>
+
+        <div class="header-right">
+
+            <a href="track-order.html"
+               id="trackOrderLink"
+               class="track-order-link">
+                Track My Order
+            </a>
+
+            <div class="table-info">
+                <span class="table-icon">▦</span>
+
+                <div>
+                    <small>YOUR TABLE</small>
+                    <h3 id="tableNumber">Table 05</h3>
+                </div>
+            </div>
+
+        </div>
+
+    </header>
+
+    <main class="container">
+
+        <!-- Welcome Section -->
+        <section class="welcome-section">
+            <div class="welcome-content">
+                <span class="welcome-tag">FRESHLY MADE FOR YOU</span>
+                <h1>Good food,<br>great moments.</h1>
+                <p>
+                    Explore our delicious menu and order
+                    your favourites right from your table.
+                </p>
+            </div>
+        </section>
+
+        <!-- Menu Heading -->
+        <section class="menu-section">
+
+            <div class="section-heading">
+                <div>
+                    <span class="sub-heading">OUR MENU</span>
+                    <h2>Explore our dishes</h2>
+                </div>
+
+                <span class="item-count" id="itemCount">
+                    0 items
+                </span>
+            </div>
+
+            <!-- Search -->
+            <div class="search-box">
+                <span>⌕</span>
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Search your favourite food..."
+                >
+            </div>
+
+            <!-- Categories -->
+            <div class="categories" id="categoryContainer">
+
+                <button class="category-btn active" data-category="All">
+                    All Items
+                </button>
+
+                <button class="category-btn" data-category="Starters">
+                    Starters
+                </button>
+
+                <button class="category-btn" data-category="Main Course">
+                    Main Course
+                </button>
+
+                <button class="category-btn" data-category="Pizza">
+                    Pizza
+                </button>
+
+                <button class="category-btn" data-category="Beverages">
+                    Beverages
+                </button>
+
+                <button class="category-btn" data-category="Desserts">
+                    Desserts
+                </button>
+
+            </div>
+
+            <!-- Food Menu -->
+            <div class="food-grid" id="foodGrid">
+                <!-- Food cards generated using JavaScript -->
+            </div>
+
+            <div class="no-results" id="noResults" hidden>
+                <h3>No dishes found</h3>
+                <p>Try searching for something else.</p>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Floating Cart -->
+    <div class="cart-bar" id="cartBar" hidden>
+
+        <div class="cart-details">
+            <span class="cart-icon">🛒</span>
+
+            <div>
+                <strong id="cartItemCount">0 items</strong>
+                <small id="cartTotal">₹0</small>
+            </div>
+        </div>
+
+        <button id="viewCartBtn" class="view-cart-btn">
+            View Cart →
+        </button>
+
+    </div>
+
+    <!-- Admin Login Link -->
+    <footer style="text-align: center; padding: 25px 15px; margin-top: 30px;">
+        <a href="admin-login.html"
+           style="color: #888; font-size: 13px; text-decoration: none;">
+            Admin Login
+        </a>
+    </footer>
+
+    <script src="menu-data.js"></script>
+    <script src="script.js"></script>
+
+</body>
+</html>

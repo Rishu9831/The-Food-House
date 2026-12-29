@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Order Tracking | The Food House</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="order-status.css">
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="logo">
+            <span class="logo-icon">T</span>
+            <div>
+                <h2>The Food House</h2>
+                <p>GOOD FOOD. GOOD MOOD.</p>
+            </div>
+        </div>
+
+        <div class="table-info">
+            <span class="table-icon">▦</span>
+            <div>
+                <small>YOUR TABLE</small>
+                <h3 id="tableNumber">Table 05</h3>
+            </div>
+        </div>
+    </header>
+
+
+    <main class="tracking-container">
+
+        <section class="confirmation-header">
+            <div class="success-icon">✓</div>
+
+            <span class="sub-heading">THANK YOU FOR ORDERING</span>
+
+            <h1>Your order has been received!</h1>
+
+            <p>
+                Thank you for choosing The Food House.
+                We'll take care of the rest.
+            </p>
+        </section>
+
+
+        <section class="tracking-card">
+
+            <div class="order-info">
+                <div>
+                    <small>ORDER ID</small>
+                    <h3 id="orderId">Loading...</h3>
+                </div>
+
+                <div class="order-status-badge" id="currentStatus">
+                    Received
+                </div>
+            </div>
+
+            <div class="tracking-divider"></div>
+
+            <h2>Order Progress</h2>
+
+            <div class="progress-list" id="progressList">
+
+                <div class="progress-step" data-status="Received">
+                    <div class="step-circle">1</div>
+                    <div>
+                        <h3>Order Received</h3>
+                        <p>Your order has been received.</p>
+                    </div>
+                </div>
+
+                <div class="progress-step" data-status="Preparing">
+                    <div class="step-circle">2</div>
+                    <div>
+                        <h3>Preparing</h3>
+                        <p>Our kitchen is preparing your food.</p>
+                    </div>
+                </div>
+
+                <div class="progress-step" data-status="Ready to Serve">
+                    <div class="step-circle">3</div>
+                    <div>
+                        <h3>Ready to Serve</h3>
+                        <p>Your food is ready.</p>
+                    </div>
+                </div>
+
+                <div class="progress-step" data-status="Served">
+                    <div class="step-circle">4</div>
+                    <div>
+                        <h3>Served</h3>
+                        <p>Your order has been served.</p>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <section class="tracking-card">
+
+            <h2>Order Details</h2>
+
+            <div class="customer-info">
+                <div>
+                    <small>Customer</small>
+                    <strong id="customerName">-</strong>
+                </div>
+
+                <div>
+                    <small>Table</small>
+                    <strong id="orderTable">-</strong>
+                </div>
+
+                <div>
+                    <small>Payment Method</small>
+                    <strong id="paymentMethod">-</strong>
+                </div>
+
+                <div>
+                    <small>Payment Status</small>
+                    <strong id="paymentStatus">-</strong>
+                </div>
+            </div>
+
+            <div class="tracking-divider"></div>
+
+            <div id="orderedItems"></div>
+
+            <div class="tracking-divider"></div>
+
+            <div class="tracking-total">
+                <span>Total Amount</span>
+                <strong id="orderTotal">₹0</strong>
+            </div>
+
+        </section>
+
+
+        <div class="tracking-actions">
+
+            <button id="refreshBtn" class="refresh-btn">
+                Refresh Order Status ↻
+            </button>
+
+            <button id="orderMoreBtn" class="refresh-btn">
+                + Order More
+            </button>
+
+        </div>
+
+        <p class="tracking-note">
+            Your order details are securely stored in our database.
+            Order status updates are refreshed automatically
+            from the restaurant dashboard.
+        </p>
+
+    </main>
+
+
+    <script src="menu-data.js"></script>
+    <script src="order-status.js"></script>
+
+</body>
+
+</html>

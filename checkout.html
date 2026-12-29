@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Checkout | The Food House</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="checkout.css">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="header">
+
+        <div class="logo">
+            <span class="logo-icon">T</span>
+
+            <div>
+                <h2>The Food House</h2>
+                <p>GOOD FOOD. GOOD MOOD.</p>
+            </div>
+        </div>
+
+        <div class="table-info">
+            <span class="table-icon">▦</span>
+
+            <div>
+                <small>YOUR TABLE</small>
+                <h3 id="tableNumber">Table 05</h3>
+            </div>
+        </div>
+
+    </header>
+
+
+    <main class="checkout-container">
+
+        <!-- Heading -->
+        <div class="checkout-heading">
+            <span class="sub-heading">ALMOST THERE</span>
+
+            <h1>Complete Your Order</h1>
+
+            <p>Just a few more details before we prepare your food.</p>
+        </div>
+
+
+        <div class="checkout-layout">
+
+            <!-- LEFT SIDE -->
+            <div class="checkout-left">
+
+                <!-- Customer Details -->
+                <section class="checkout-card">
+
+                    <h2>Customer Details</h2>
+
+                    <div class="form-group">
+                        <label for="customerName">Your Name</label>
+
+                        <input type="text" id="customerName" placeholder="Enter your name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="customerPhone">Phone Number</label>
+
+                        <input type="tel" id="customerPhone" placeholder="Enter your 10-digit mobile number"
+                            maxlength="10" inputmode="numeric" required>
+                    </div>
+
+                </section>
+
+
+                <!-- Table Details -->
+                <section class="checkout-card">
+
+                    <h2>Dine-in Details</h2>
+
+                    <div class="dine-in-info">
+                        <span class="dine-icon">▦</span>
+
+                        <div>
+                            <strong>Dine-in Order</strong>
+                            <p>Your food will be served at your table.</p>
+                        </div>
+
+                        <span class="dine-table" id="dineTable">
+                            Table 05
+                        </span>
+                    </div>
+
+                </section>
+
+
+                <!-- Special Instructions -->
+                <section class="checkout-card">
+
+                    <h2>Special Instructions</h2>
+
+                    <textarea id="instructions" rows="4" placeholder="Example: Less spicy, no onions, etc."></textarea>
+
+                </section>
+
+
+                <!-- Payment -->
+                <section class="checkout-card">
+
+                    <h2>Payment Method</h2>
+
+                    <p class="payment-subtitle">
+                        Choose how you would like to pay.
+                    </p>
+
+                    <label class="payment-option">
+                        <input type="radio" name="payment" value="UPI" checked>
+
+                        <span class="payment-icon">📱</span>
+
+                        <span class="payment-text">
+                            <strong>UPI Payment</strong>
+                            <small>Google Pay, PhonePe, Paytm</small>
+                        </span>
+                    </label>
+
+
+                    <label class="payment-option">
+                        <input type="radio" name="payment" value="Card">
+
+                        <span class="payment-icon">💳</span>
+
+                        <span class="payment-text">
+                            <strong>Credit / Debit Card</strong>
+                            <small>Pay using your bank card</small>
+                        </span>
+                    </label>
+
+
+                    <label class="payment-option">
+                        <input type="radio" name="payment" value="Cash">
+
+                        <span class="payment-icon">💵</span>
+
+                        <span class="payment-text">
+                            <strong>Pay at Counter</strong>
+                            <small>Pay directly at the restaurant</small>
+                        </span>
+                    </label>
+
+                    <p class="payment-note">
+                        Online payments will be enabled when we integrate
+                        the payment gateway.
+                    </p>
+
+                </section>
+
+            </div>
+
+
+            <!-- RIGHT SIDE: ORDER SUMMARY -->
+            <aside class="checkout-summary">
+
+                <h2>Your Order</h2>
+
+                <div id="checkoutItems">
+                    <!-- Food items generated using JavaScript -->
+                </div>
+
+                <div class="summary-divider"></div>
+
+                <div class="summary-row">
+                    <span>Subtotal</span>
+                    <strong id="checkoutSubtotal">₹0</strong>
+                </div>
+
+                <div class="summary-row">
+                    <span>Taxes (5%)</span>
+                    <strong id="checkoutTax">₹0</strong>
+                </div>
+
+                <div class="summary-divider"></div>
+
+                <div class="summary-row final-total">
+                    <span>Total Amount</span>
+                    <strong id="checkoutTotal">₹0</strong>
+                </div>
+
+                <button id="placeOrderBtn" class="place-order-btn">
+                    Place Order →
+                </button>
+
+                <p class="summary-note">
+                    Please verify your order before confirming.
+                </p>
+
+            </aside>
+
+        </div>
+
+    </main>
+
+
+    <script src="menu-data.js"></script>
+    <script src="checkout.js"></script>
+
+</body>
+
+</html>

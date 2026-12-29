@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Track My Order | The Food House</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="track-order.css">
+</head>
+
+<body>
+
+    <header class="header">
+
+        <div class="logo">
+            <span class="logo-icon">T</span>
+
+            <div>
+                <h2>The Food House</h2>
+                <p>GOOD FOOD. GOOD MOOD.</p>
+            </div>
+        </div>
+
+        <a href="index.html" id="backToMenu" class="back-menu">
+            Back to Menu
+        </a>
+
+    </header>
+
+
+    <main class="track-container">
+
+        <section class="track-heading">
+
+            <div class="track-icon">📦</div>
+
+            <span class="sub-heading">THE FOOD HOUSE</span>
+
+            <h1>Track Your Order</h1>
+
+            <p>
+                Enter your mobile number to find your orders
+                and check their current status.
+            </p>
+
+        </section>
+
+
+        <section class="track-search-card">
+
+            <label for="phoneNumber">
+                Mobile Number
+            </label>
+
+            <input type="tel" id="phoneNumber" placeholder="Enter your 10-digit mobile number" maxlength="10"
+                inputmode="numeric">
+
+            <button id="findOrdersBtn">
+                Find My Orders
+            </button>
+
+            <p id="errorMessage" class="error-message"></p>
+
+        </section>
+
+
+        <section id="ordersSection" class="orders-section" hidden>
+
+            <h2>Your Orders</h2>
+
+            <p id="resultMessage"></p>
+
+            <div id="ordersList"></div>
+
+        </section>
+
+    </main>
+
+
+    <script src="track-order.js"></script>
+
+</body>
+
+</html>
